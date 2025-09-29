@@ -1,0 +1,51 @@
+<div class="container mt-5">
+    <h2 class="mb-4 text-black">{{title}}</h2>
+    <div class="mb-3" id="response"></div>
+    <form id="form.product" class="bg-light p-4 rounded shadow">
+
+        <input type="hidden" class="form-control" name="id" id="id" value="{{id}}">
+
+        <div class="mb-3">
+            <label for="name" class="form-label">Product Name</label>
+            <input type="text" class="form-control" name="name" id="name" value="{{name}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="number" class="form-control" name="price" id="price" step="0.01" value="{{price}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-label">Departments</label>
+            <select name="department_id" class="form-select">
+                {{departments}}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="created_at" class="form-label">Created At</label>
+            <input type="date" class="form-control" name="created_at" id="created_at" value="{{created_at}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" name="description" id="description" required>{{description}}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="image_url" class="form-label">Image URL</label>
+            <input type="text" class="form-control" name="image_url" id="image_url" value="{{image_url}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="active" class="form-label">Active</label>
+            <select name="active" id="active" class="form-select">
+                <option value="1">Active</option>
+                <option value="0">Inactive</option>
+            </select>
+        </div>
+
+        <button type="button" id="save" class="btn btn-primary">Save</button>
+    </form>
+
+</div>

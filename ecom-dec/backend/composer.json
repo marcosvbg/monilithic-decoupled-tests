@@ -1,0 +1,19 @@
+{
+    "name": "vendor/ecom-backend",
+    "description": "Description of project ecom/backend.",
+    "authors": [
+        {
+            "name": "mgalli",
+            "email": "your@email.here"
+        }
+    ],
+    "require": {
+        "slim/slim": "4.14.0",
+        "slim/psr7": "1.7.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "App/"
+        }
+    }
+}

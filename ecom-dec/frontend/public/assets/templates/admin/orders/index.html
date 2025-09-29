@@ -1,0 +1,49 @@
+<div class="container">
+    <h1 class="mb-4 text-black">Order List</h1>
+
+    <form id="filterForm" class="row g-3 mb-4 bg-light shadow m-1 p-4 rounded">
+        <div class="col-md-4"><input type="text" name="client" placeholder="Client" class="form-control" data-value="{{client}}"></div>
+        <div class="col-md-4"><input type="date" name="order_date" class="form-control" data-value="{{order_date}}"></div>
+        <div class="col-md-4"><input type="text" name="total" placeholder="Total" class="form-control" data-value="{{total}}"></div>
+        <div class="col-md-4">
+            <select name="payed" class="form-select" data-value="{{payed}}">
+                <option value="">-- Payed Status --</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <select name="shiped" class="form-select" data-value="{{shiped}}">
+                <option value="">-- Shiped Status --</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        <div class="col-md-4"><input type="date" name="expires_at" class="form-control" data-value="{{expires_at}}"></div>
+        <div class="col-12">
+            <button class="btn btn-primary" type="submit">Search</button>
+            <button type="reset" class="btn btn-info" id="resetBtn">Reset</button>
+        </div>
+    </form>
+
+    <div id="response" class="row px-3"></div>
+    <div class="table-responsive m-1 rounded">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Client</th>
+                    <th>Order Date</th>
+                    <th>Total</th>
+                    <th>Payed</th>
+                    <th>Shiped</th>
+                    <th>Expires At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+        </table>
+        <nav>
+            <ul class="pagination" id="pagination"></ul>
+        </nav>
+    </div>
+</div>

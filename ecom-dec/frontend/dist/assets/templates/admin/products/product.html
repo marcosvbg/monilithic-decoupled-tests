@@ -1,0 +1,11 @@
+<tr class="{{class}}">
+    <td>{{name}}</td>
+    <td>{{price}}</td>
+    <td>{{department}}</td>
+    <td>{{created_at}}</td>
+    <td>{{active}}</td>
+    <td>
+        <a href="/admin/products/edit/{{id}}" class="btn btn-sm btn-warning">Edit</a>
+        <button type="button" data-id="{{id}}" class="btn btn-sm btn-danger delete" onclick="return confirm('Are you sure?')">Delete</button>
+    </td>
+</tr>

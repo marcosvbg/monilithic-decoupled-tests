@@ -1,0 +1,261 @@
+<!-- Barra de busca e ordenação -->
+<section class="border-bottom">
+    <div class="container py-4">
+        <form id="searchForm" class="row g-2 align-items-center" role="search">
+            <div class="col-12 col-md-7">
+                <input id="searchInput" class="form-control" type="search" placeholder="Buscar produtos, categorias..." aria-label="Buscar" />
+            </div>
+            <div class="col-6 col-md-3">
+                <select id="sortSelect" class="form-select" aria-label="Ordenar por">
+                    <option value="relevance" selected>Ordenar: Relevância</option>
+                    <option value="priceAsc">Preço: menor → maior</option>
+                    <option value="priceDesc">Preço: maior → menor</option>
+                    <option value="ratingDesc">Avaliação: maior → menor</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-2 text-md-end">
+                <button class="btn btn-primary w-100" type="submit">Buscar</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Conteúdo principal: filtros + resultados -->
+<div class="container my-4">
+    <div class="row">
+        <!-- Filtros - desktop -->
+        <aside class="col-lg-3 d-none d-lg-block">
+            <div class="filters-sticky">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <h5 class="mb-0">Filtros</h5>
+                    <button id="clearFilters" class="btn btn-sm btn-outline-secondary">Limpar</button>
+                </div>
+                <form id="filtersForm">
+                    <!-- Categoria -->
+                    <div class="card mb-3">
+                        <div class="card-header fw-semibold">Categoria</div>
+                        <div class="card-body">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="Food" id="catFood" />
+                                <label class="form-check-label" for="catFood">Food</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="Clothing" id="catClothing" />
+                                <label class="form-check-label" for="catClothing">Clothing</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="Kitchen" id="catKitchen" />
+                                <label class="form-check-label" for="catKitchen">Kitchen</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="Pets" id="catPets" />
+                                <label class="form-check-label" for="catPets">Pets</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preço -->
+                    <div class="card mb-3">
+                        <div class="card-header fw-semibold">Preço</div>
+                        <div class="card-body">
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <label for="minPrice" class="form-label">Mín</label>
+                                    <input type="number" class="form-control" id="minPrice" placeholder="0" min="0" />
+                                </div>
+                                <div class="col-6">
+                                    <label for="maxPrice" class="form-label">Máx</label>
+                                    <input type="number" class="form-control" id="maxPrice" placeholder="9999" min="0" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Avaliação -->
+                    <div class="card mb-3">
+                        <div class="card-header fw-semibold">Avaliação</div>
+                        <div class="card-body">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="rating" id="r4" value="4" />
+                                <label class="form-check-label rating" for="r4">4+ <span class="star">★★★★★</span></label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="rating" id="r3" value="3" />
+                                <label class="form-check-label rating" for="r3">3+ <span class="star">★★★★☆</span></label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="rating" id="r2" value="2" />
+                                <label class="form-check-label rating" for="r2">2+ <span class="star">★★★☆☆</span></label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="rating" id="r1" value="1" />
+                                <label class="form-check-label rating" for="r1">1+ <span class="star">★★☆☆☆</span></label>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="radio" name="rating" id="r0" value="0" checked />
+                                <label class="form-check-label" for="r0">Qualquer avaliação</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frete / disponibilidade -->
+                    <div class="card mb-3">
+                        <div class="card-header fw-semibold">Outros</div>
+                        <div class="card-body">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="fast" id="fastShip" />
+                                <label class="form-check-label" for="fastShip">Entrega Rápida</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="stock" id="inStock" />
+                                <label class="form-check-label" for="inStock">Em estoque</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="applyFilters" class="btn btn-primary w-100">Aplicar filtros</button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Filtros - mobile (offcanvas) -->
+        <div class="d-lg-none mb-3">
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary" data-bs-toggle="offcanvas" data-bs-target="#filtersCanvas">Filtros</button>
+                <button id="clearFiltersSm" class="btn btn-outline-secondary">Limpar</button>
+            </div>
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="filtersCanvas">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title">Filtros</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <!-- Clonamos o mesmo conteúdo dos filtros desktop via JS -->
+                    <div id="filtersClone"></div>
+                    <button type="button" id="applyFiltersSm" class="btn btn-primary w-100 mt-3" data-bs-dismiss="offcanvas">Aplicar filtros</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultados -->
+        <main class="col-lg-9">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <span id="resultsCount" class="badge badge-soft">0 resultados</span>
+                </div>
+                <div class="small text-muted">Dica: combine busca + filtros para refinar.</div>
+            </div>
+
+            <div id="resultsGrid" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+                <!-- Exemplos de produtos com atributos para filtragem -->
+                <div class="col">
+                    <div class="card h-100 product" data-title="Suede Ankle Booties" data-category="Clothing" data-price="299" data-rating="4.6" data-fast="1" data-stock="1">
+                        <img src="https://m.media-amazon.com/images/I/71mTOO-TKUL._UF1000,1000_QL80_.jpg" class="card-img-top" alt="Suede Ankle Booties" />
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h6 class="card-title mb-0">Suede Ankle Booties</h6>
+                                <span class="badge text-bg-light">R$ 299</span>
+                            </div>
+                            <div class="text-warning small">★★★★☆ <span class="text-muted">(4.6)</span></div>
+                            <p class="card-text small text-muted mb-2">Bota de camurça feminina.</p>
+                            <div class="d-flex gap-2">
+                                <a href="/products/1" class="btn btn-sm btn-primary">Ver Mais</a>
+                                <span class="badge bg-success">Em estoque</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 product" data-title="Coconut Curry Chicken" data-category="Food" data-price="39" data-rating="4.1" data-fast="1" data-stock="1">
+                        <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Coconut Curry Chicken" />
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h6 class="card-title mb-0">Coconut Curry Chicken</h6>
+                                <span class="badge text-bg-light">R$ 39</span>
+                            </div>
+                            <div class="text-warning small">★★★★☆ <span class="text-muted">(4.1)</span></div>
+                            <p class="card-text small text-muted mb-2">Prato pronto com curry e coco.</p>
+                            <div class="d-flex gap-2">
+                                <a href="/products/2" class="btn btn-sm btn-primary">Ver Mais</a>
+                                <span class="badge bg-success">Em estoque</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 product" data-title="Dark Chocolate Raisins" data-category="Food" data-price="19" data-rating="3.9" data-fast="0" data-stock="1">
+                        <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Dark Chocolate Raisins" />
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h6 class="card-title mb-0">Dark Chocolate Raisins</h6>
+                                <span class="badge text-bg-light">R$ 19</span>
+                            </div>
+                            <div class="text-warning small">★★★☆☆ <span class="text-muted">(3.9)</span></div>
+                            <p class="card-text small text-muted mb-2">Uvas-passas cobertas com chocolate.</p>
+                            <div class="d-flex gap-2">
+                                <a href="/products/3" class="btn btn-sm btn-primary">Ver Mais</a>
+                                <span class="badge bg-secondary">Sob encomenda</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 product" data-title="Stainless Steel Grater" data-category="Kitchen" data-price="79" data-rating="4.8" data-fast="1" data-stock="1">
+                        <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Stainless Steel Grater" />
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h6 class="card-title mb-0">Stainless Steel Grater</h6>
+                                <span class="badge text-bg-light">R$ 79</span>
+                            </div>
+                            <div class="text-warning small">★★★★★ <span class="text-muted">(4.8)</span></div>
+                            <p class="card-text small text-muted mb-2">Ralador multiuso em inox.</p>
+                            <div class="d-flex gap-2">
+                                <a href="/products/4" class="btn btn-sm btn-primary">Ver Mais</a>
+                                <span class="badge bg-success">Em estoque</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 product" data-title="Pet Dental Chews" data-category="Pets" data-price="49" data-rating="4.4" data-fast="0" data-stock="1">
+                        <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Pet Dental Chews" />
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h6 class="card-title mb-0">Pet Dental Chews</h6>
+                                <span class="badge text-bg-light">R$ 49</span>
+                            </div>
+                            <div class="text-warning small">★★★★☆ <span class="text-muted">(4.4)</span></div>
+                            <p class="card-text small text-muted mb-2">Petiscos para higiene dental.</p>
+                            <div class="d-flex gap-2">
+                                <a href="/products/5" class="btn btn-sm btn-primary">Ver Mais</a>
+                                <span class="badge bg-success">Em estoque</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100 product" data-title="Non-stick Electric Griddle" data-category="Kitchen" data-price="259" data-rating="4.0" data-fast="1" data-stock="0">
+                        <img src="https://via.placeholder.com/600x400" class="card-img-top" alt="Non-stick Electric Griddle" />
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h6 class="card-title mb-0">Non-stick Electric Griddle</h6>
+                                <span class="badge text-bg-light">R$ 259</span>
+                            </div>
+                            <div class="text-warning small">★★★★☆ <span class="text-muted">(4.0)</span></div>
+                            <p class="card-text small text-muted mb-2">Chapa elétrica antiaderente.</p>
+                            <div class="d-flex gap-2">
+                                <a href="/products/6" class="btn btn-sm btn-primary">Ver Mais</a>
+                                <span class="badge bg-secondary">Indisponível</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>

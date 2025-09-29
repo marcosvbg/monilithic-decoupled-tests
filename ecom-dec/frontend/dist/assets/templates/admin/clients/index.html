@@ -1,0 +1,46 @@
+<div class="container">
+    <h1 class="mb-4 text-black">Client List</h1>
+
+    <form id="filterForm" class="row g-3 mb-4 bg-light shadow m-1 p-4 rounded">
+        <div class="col-md-4"><input type="text" name="name" placeholder="Name" class="form-control" data-value="{{name}}"></div>
+        <div class="col-md-4"><input type="text" name="gender" placeholder="Gender" class="form-control" data-value="{{gender}}"></div>
+        <div class="col-md-4"><input type="text" name="phone" placeholder="Phone" class="form-control" data-value="{{phone}}"></div>
+        <div class="col-md-4"><input type="text" name="email" placeholder="E-mail" class="form-control" data-value="{{email}}"></div>
+        <div class="col-md-4"><input type="text" name="pwd" placeholder="Password" class="form-control" data-value="{{pwd}}"></div>
+        <div class="col-md-4"><input type="date" name="created_at" class="form-control" data-value="{{created_at}}"></div>
+        <div class="col-md-4">
+            <select name="active" class="form-select" data-value="{{active}}">
+                <option value="">-- Active Status --</option>
+                <option value="1">Active</option>
+                <option value="0">Inactive</option>
+            </select>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="reset" class="btn btn-info">Reset</button>
+        </div>
+    </form>
+
+    
+    <div id="response" class="row px-3"></div>
+    <div class="table-responsive m-1 rounded">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>E-mail</th>
+                    <th>Password</th>
+                    <th>Created At</th>
+                    <th>Active</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="clientTableBody"></tbody>
+        </table>
+        <nav>
+            <ul class="pagination" id="pagination"></ul>
+        </nav>
+    </div>
+</div>

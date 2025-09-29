@@ -1,0 +1,41 @@
+<div class="container">
+    <h1 class="mb-4 text-black">Product List</h1>
+
+    <form id="filterForm" class="row g-3 mb-4 bg-light shadow m-1 p-4 rounded">
+        <div class="col-md-4"><input type="text" name="name" placeholder="Name" class="form-control" data-value="{{name}}"></div>
+        <div class="col-md-4"><input type="text" name="price" placeholder="Price" class="form-control" data-value="{{price}}"></div>
+        <div class="col-md-4"><input type="text" name="department" placeholder="Department" class="form-control" data-value="{{department}}"></div>
+        <div class="col-md-4"><input type="date" name="created_at" class="form-control" data-value="{{created_at}}"></div>
+        <div class="col-md-4">
+            <select name="active" class="form-select" data-value="{{active}}">
+                <option value="">-- Active Status --</option>
+                <option value="1">Active</option>
+                <option value="0">Inactive</option>
+            </select>
+        </div>
+        <div class="col-12">
+            <button class="btn btn-primary" type="submit">Search</button>
+            <button type="reset" class="btn btn-info" id="resetBtn">Reset</button>
+        </div>
+    </form>
+
+    <div id="response" class="row px-3"></div>
+    <div class="table-responsive m-1 rounded">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Department</th>
+                    <th>Created At</th>
+                    <th>Active</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+        </table>
+    </div>
+    <nav>
+        <ul class="pagination" id="pagination"></ul>
+    </nav>
+</div>

@@ -1,0 +1,25 @@
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col text-center">
+            <h1>{{name}}</h1>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6 text-center">
+            <img src="{{image_url}}" width="400" height="400" class="img-fluid" alt="">
+        </div>
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+            <h4 class="text-success">{{price}}</h4>
+            <a href="#{{id}}" class="buy btn btn-primary btn-lg mt-3">Comprar</a>
+            <a href="#{{id}}" class="addCart btn btn-primary btn-lg mt-3">Adicionar ao Carrinho</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <h4>Descrição do Produto</h4>
+            <p>{{description}}</p>
+        </div>
+    </div>
+</div>
